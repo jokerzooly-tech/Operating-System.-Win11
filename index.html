@@ -1,0 +1,544 @@
+<!-- ============================================================ -->
+<!-- ================= الجزء 1 من 3 ============================== -->
+<!-- ============================================================ -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📘 ملخص شامل – امتحان Using Operating System I (كامل)</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f0f4fa;
+      font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+      padding: 1.5rem 1rem;
+      color: #1a2a3f;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 2rem 2rem 3rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      border-right: 8px solid #0a6cff;
+      padding-right: 1.2rem;
+      margin-bottom: 0.3rem;
+      color: #0b1e33;
+    }
+    .subhead {
+      color: #3a5670;
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      padding-right: 2rem;
+      border-bottom: 2px dashed #dce5f0;
+      padding-bottom: 0.8rem;
+    }
+    .part {
+      margin-top: 2.8rem;
+      border-radius: 20px;
+      background: #f9fcff;
+      padding: 1.8rem 2rem;
+      border: 1px solid #e6eef7;
+      box-shadow: 0 2px 8px rgba(0, 20, 50, 0.02);
+    }
+    .part h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #0f3560;
+      margin-bottom: 1.2rem;
+      border-bottom: 3px solid #d6e4f2;
+      padding-bottom: 0.5rem;
+    }
+    .part h2 span {
+      background: #0a6cff;
+      color: white;
+      font-size: 1.2rem;
+      border-radius: 40px;
+      padding: 0.1rem 1.2rem;
+      margin-right: 10px;
+    }
+    .part h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1a3a62;
+      margin: 1.5rem 0 0.8rem 0;
+    }
+    ul, ol { padding-right: 1.8rem; margin: 0.8rem 0 1.2rem 0; }
+    li { margin-bottom: 0.4rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.95rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+    }
+    th { background: #e5eef9; color: #0f2a44; font-weight: 600; padding: 10px 14px; text-align: right; }
+    td { padding: 10px 14px; border-bottom: 1px solid #e8eef5; }
+    .badge {
+      background: #dce9f8;
+      border-radius: 30px;
+      padding: 0.1rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #06418a;
+      display: inline-block;
+      margin-left: 6px;
+    }
+    .note-box {
+      background: #e5f0fe;
+      border-right: 6px solid #0a6cff;
+      padding: 0.9rem 1.6rem;
+      border-radius: 14px;
+      margin: 1.2rem 0;
+    }
+    .question-box {
+      background: #f4f9ff;
+      border: 1px solid #c9ddf5;
+      border-radius: 16px;
+      padding: 1rem 1.6rem;
+      margin: 1.2rem 0;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } .container { padding: 1.2rem; } h1 { font-size: 1.8rem; } .part { padding: 1.2rem; } }
+    hr { margin: 2rem 0 0.5rem; border: 1px dashed #cfddee; }
+    .footer-note { text-align: center; margin-top: 2.5rem; font-size: 1.1rem; background: #e4edf8; padding: 1rem; border-radius: 60px; color: #0f3e6b; font-weight: 500; }
+
+    /* ===== CMD BOX ===== */
+    .cmd-box {
+      background: #0d1a2b;
+      color: #d4e6ff;
+      padding: 1.2rem 1.8rem;
+      border-radius: 16px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      direction: ltr;
+      text-align: left;
+      margin: 1rem 0;
+      border-left: 5px solid #ffb347;
+      overflow-x: auto;
+    }
+    .cmd-box .cmd-prompt { color: #7ecf8a; }
+    .cmd-box .cmd-command { color: #ffd966; }
+    .cmd-box .cmd-comment { color: #8aa5c9; font-style: italic; }
+
+    /* ===== لوحة الاختصارات ===== */
+    .shortcuts-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      background: #edf4fc;
+      padding: 1.2rem;
+      border-radius: 20px;
+      margin: 1.2rem 0;
+    }
+    .shortcut-card {
+      background: white;
+      padding: 6px 16px;
+      border-radius: 40px;
+      border: 1px solid #d0dff0;
+      font-family: 'Consolas', monospace;
+      font-size: 0.9rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .shortcut-card strong { color: #003d7a; }
+
+    .cmd-shortcuts-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      background: #e3ecf5;
+      padding: 1.2rem;
+      border-radius: 20px;
+      margin: 1.2rem 0;
+    }
+    .cmd-card {
+      background: #0d1a2b;
+      color: #d4e6ff;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.85rem;
+      border-left: 3px solid #ffb347;
+      direction: ltr;
+      text-align: left;
+    }
+    .cmd-card .cmd-key { color: #ffd966; }
+    .cmd-card .cmd-desc { color: #b0c7e7; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <h1>📚 ملخص شامل – امتحان Using Operating System I</h1>
+  <div class="subhead">🧠 نظري + تطبيقي + CMD كامل + اختصارات · Windows 11</div>
+
+  <!-- ============================================================ -->
+  <!-- ================= الجزء 1: أساسيات ================= -->
+  <!-- ============================================================ -->
+  <div class="part">
+    <h2><span>١</span> مفاهيم أساسية – OS / Windows 11 / سطح المكتب</h2>
+    <h3>🖥️ تعريف نظام التشغيل (OS)</h3>
+    <p>برنامج يدير عتاد وبرمجيات الكمبيوتر، يوفر بيئة للتطبيقات. أمثلة: Windows, Linux, macOS.</p>
+
+    <h3>⚙️ الوظائف الأساسية الست</h3>
+    <ul>
+      <li><strong>Process Management</strong> – تعدد المهام (Multitasking)</li>
+      <li><strong>Memory Management</strong> – تخصيص وتحرير RAM</li>
+      <li><strong>File System Management</strong> – تنظيم الملفات والمجلدات</li>
+      <li><strong>Device Management</strong> – التعريفات (Drivers)</li>
+      <li><strong>Security &amp; Protection</strong> – صلاحيات وكلمات مرور</li>
+      <li><strong>User Interface</strong> – واجهة رسومية (GUI) أو نصية (CLI)</li>
+    </ul>
+
+    <h3>🪟 ما الجديد في Windows 11؟</h3>
+    <ul>
+      <li>Start Menu في المنتصف، أيقونات مبسطة وزوايا دائرية</li>
+      <li>متطلبات عتاد حديثة (لا يعمل على أجهزة قديمة)</li>
+      <li>دعم تطبيقات Android</li>
+      <li>File Explorer بشريط واحد بدلاً من Ribbon</li>
+      <li>Microsoft Teams مدمج في النظام</li>
+      <li>Widgets (أخبار، طقس، رياضة، أسهم)</li>
+    </ul>
+
+    <h3>🧩 مكونات سطح المكتب (Desktop)</h3>
+    <table>
+      <tr><th>المكون</th><th>الموقع</th><th>الوظيفة</th></tr>
+      <tr><td>Desktop Background</td><td>كامل الشاشة</td><td>خلفية سطح المكتب</td></tr>
+      <tr><td>Taskbar</td><td>أسفل الشاشة</td><td>شريط المهام (Start، أيقونات، ساعة)</td></tr>
+      <tr><td>Recycle Bin</td><td>سطح المكتب (يسار أعلى)</td><td>تخزين الملفات المحذوفة مؤقتاً</td></tr>
+    </table>
+
+    <h3>🗑️ Recycle Bin – الحذف والاستعادة</h3>
+    <ul>
+      <li><strong>حذف:</strong> Right-click → Delete / زر Delete / سحب إلى السلة</li>
+      <li><strong>استعادة:</strong> Right-click → Restore أو سحب الملف من السلة</li>
+      <li><strong>حذف نهائي (يتجاوز السلة):</strong> <span class="badge">Shift + Delete</span></li>
+      <li><strong>تفريغ السلة:</strong> Right-click على Recycle Bin → Empty Recycle Bin</li>
+      <li><strong>تأكيد الحذف:</strong> Right-click Recycle Bin → Properties → ✔ Display Delete Confirmation Dialog</li>
+      <li><strong>ترتيب السلة:</strong> Right-click داخل السلة → Sort By → Name / Size / Date Deleted</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ================= الجزء 2: Task Manager + File Explorer ================= -->
+  <!-- ============================================================ -->
+  <div class="part">
+    <h2><span>٢</span> Task Manager · File Explorer · البحث · CMD</h2>
+
+    <h3>📊 Task Manager (مدير المهام)</h3>
+    <ul>
+      <li><strong>فتح:</strong> <span class="badge">Ctrl+Shift+Esc</span> (الأسرع) / Ctrl+Alt+Del → Task Manager / Right-click Taskbar → Task Manager</li>
+      <li><strong>Processes:</strong> عرض البرامج الجارية واستخدام CPU/Memory</li>
+      <li><strong>Performance:</strong> مراقبة أداء المعالج والذاكرة</li>
+      <li><strong>Startup:</strong> تعطيل برامج بدء التشغيل (Disable)</li>
+      <li><strong>End Task:</strong> إنهاء برنامج</li>
+    </ul>
+
+    <h3>📁 File Explorer – الأجزاء والتنقل</h3>
+    <table>
+      <tr><th>المكون</th><th>الوظيفة</th></tr>
+      <tr><td>Title Bar</td><td>اسم المجلد الحالي</td></tr>
+      <tr><td>Address Bar</td><td>المسار، أزرار Back/Forward، السهم للأعلى</td></tr>
+      <tr><td>Navigation Pane</td><td>Quick Access، OneDrive، This PC، Network</td></tr>
+      <tr><td>Search Box</td><td>بحث داخل المجلد الحالي (يدعم * )</td></tr>
+      <tr><td>Toolbar</td><td>أزرار New، Copy، Paste، View، Rename، Delete</td></tr>
+    </table>
+
+    <h3>🔍 البحث باستخدام Wildcards (*)</h3>
+    <ul>
+      <li><code>*.jpg</code> – كل صور JPG</li>
+      <li><code>*.pdf</code> – كل ملفات PDF</li>
+      <li><code>*desktop*.jpg</code> – صور تحتوي كلمة "desktop"</li>
+      <li><code>*.jpg OR *.png</code> – صور JPG و PNG معاً</li>
+    </ul>
+
+    <h3>👁️ Preview Pane (لوحة المعاينة)</h3>
+    <ul>
+      <li><strong>فتح:</strong> <span class="badge">Alt + P</span> أو View → Show → Preview Pane</li>
+      <li>يعمل مع: صور، نصوص، PDF، مستندات Word</li>
+    </ul>
+
+    <h3>📐 تغيير طريقة العرض (Views)</h3>
+    <ul>
+      <li><strong>Details View (الأهم):</strong> <span class="badge">Ctrl+Shift+6</span> يعرض أعمدة: Name, Date modified, Type, Size</li>
+      <li><strong>إضافة عمود:</strong> Right-click على رأس العمود → More... → اختيار خاصية (مثل Authors, Date created)</li>
+      <li>اختصارات العرض: Ctrl+Shift+1 (كبير) ... Ctrl+Shift+6 (تفاصيل)</li>
+    </ul>
+
+    <h3>📊 ترتيب وتجميع (Sort &amp; Group)</h3>
+    <ul>
+      <li><strong>Sort:</strong> Click على رأس العمود أو Right-click → Sort by → اختيار خاصية</li>
+      <li><strong>Group:</strong> Right-click → Group by → Type (مثلاً) ثم طي/توسيع بالضغط على ▼</li>
+    </ul>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 2 من 3 ============================== -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- ================= الجزء 3: إدارة الملفات ================= -->
+  <!-- ============================================================ -->
+  <div class="part">
+    <h2><span>٣</span> إدارة الملفات – إنشاء · نسخ · نقل · حذف · خصائص</h2>
+
+    <h3>📂 إنشاء مجلدات وملفات</h3>
+    <ul>
+      <li><strong>مجلد:</strong> Toolbar → New → Folder / Right-click → New → Folder / <span class="badge">Ctrl+Shift+N</span></li>
+      <li><strong>ملف:</strong> Right-click → New → اختيار النوع (Text Document, Bitmap Image, etc.)</li>
+    </ul>
+
+    <h3>✂️ نسخ ونقل (Copy / Move)</h3>
+    <div class="two-col">
+      <div>
+        <h4>📋 نسخ (Copy)</h4>
+        <ul>
+          <li><span class="badge">Ctrl+C</span> → <span class="badge">Ctrl+V</span></li>
+          <li>سحب بالزر الأيمن → Copy Here</li>
+          <li>Toolbar → Copy → Paste</li>
+        </ul>
+      </div>
+      <div>
+        <h4>📦 نقل (Move)</h4>
+        <ul>
+          <li><span class="badge">Ctrl+X</span> → <span class="badge">Ctrl+V</span></li>
+          <li>سحب بالزر الأيمن → Move Here</li>
+          <li>Toolbar → Cut → Paste</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>🧠 قاعدة السحب (Drag &amp; Drop):</strong><br>
+      • نفس القرص → <strong>نقل (Move)</strong><br>
+      • قرص مختلف → <strong>نسخ (Copy)</strong><br>
+      • <span class="badge">Ctrl + Drag</span> → نسخ (حتى لو نفس القرص)<br>
+      • <span class="badge">Shift + Drag</span> → نقل (حتى لو قرص مختلف)<br>
+      • <span class="badge">Alt + Drag</span> → إنشاء اختصار (Shortcut)
+    </div>
+
+    <h3>✏️ إعادة التسمية (Rename)</h3>
+    <ul>
+      <li>Right-click → Rename (أيقونة القلم)</li>
+      <li>Click → انتظر (1 ثانية) → Click مرة أخرى</li>
+      <li><span class="badge">F2</span> (أسرع طريقة)</li>
+      <li><strong>تسمية دفعة واحدة:</strong> اختيار الكل → F2 → كتابة اسم أساسي → Enter → النتيجة: Vacation (1).txt, Vacation (2).txt …</li>
+    </ul>
+    <div class="note-box"><strong>⛔ رموز ممنوعة في أسماء الملفات:</strong> <code>\ / : * ? " &lt; &gt; |</code></div>
+
+    <h3>🗑️ الحذف</h3>
+    <ul>
+      <li><strong>إلى Recycle Bin:</strong> Right-click → Delete / زر Delete / سحب إلى السلة</li>
+      <li><strong>حذف نهائي:</strong> <span class="badge">Shift + Delete</span> (يتجاوز السلة)</li>
+      <li><strong>تحذير:</strong> الملفات التي عليها أيقونة ترس (⚙️) هي ملفات نظام – لا تحذفها!</li>
+    </ul>
+
+    <h3>📄 خصائص الملف (Properties)</h3>
+    <ul>
+      <li><strong>فتح:</strong> Right-click → Properties</li>
+      <li><strong>General:</strong> النوع، الحجم، الموقع، Opens with (زر Change لتغيير البرنامج الافتراضي)</li>
+      <li><strong>Details:</strong> معلومات تفصيلية (EXIF للصور، ID3 للموسيقى)</li>
+      <li><strong>Attributes:</strong> Read-only (للقراءة فقط) / Hidden (مخفي)</li>
+      <li><strong>Security:</strong> صلاحيات الوصول</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ================= الجزء 4: التخصيص + Virtual Desktops ================= -->
+  <!-- ============================================================ -->
+  <div class="part">
+    <h2><span>٤</span> التخصيص · Virtual Desktops · Snap · الإنهاء</h2>
+
+    <h3>🎨 Personalization (التخصيص)</h3>
+    <ul>
+      <li><strong>خلفية (Background):</strong> Settings → Personalization → Background → Picture / Solid Color / Slideshow</li>
+      <li><strong>Slideshow:</strong> اختيار مجلد صور، تعيين المدة (1 دقيقة، ساعة...)، تفعيل Shuffle</li>
+      <li><strong>Accent Color (لون التمييز):</strong> Auto (يأخذ من الخلفية) أو Manual، يظهر على: Taskbar، Start Menu، Title Bars، أزرار</li>
+      <li><strong>Dark / Light Mode:</strong> يؤثر على ظهور لون التمييز</li>
+      <li><strong>Themes (الثيمات):</strong> حفظ ثيم: Save Theme، تحميل من Microsoft Store</li>
+    </ul>
+
+    <h3>📌 تخصيص Start Menu و Taskbar</h3>
+    <ul>
+      <li><strong>Start Menu:</strong> Settings → Personalization → Start → إظهار/إخفاء التطبيقات الحديثة، الأكثر استخداماً، والمجلدات (Documents, Downloads, Pictures…)</li>
+      <li><strong>Taskbar:</strong> Right-click → Taskbar settings → تغيير المحاذاة (Center / Left)، إظهار/إخفاء أيقونات (Widgets، Search، Task View)</li>
+      <li><strong>تثبيت تطبيق:</strong> Right-click → Pin to taskbar / Unpin from taskbar</li>
+      <li><strong>تشغيل سريع:</strong> <span class="badge">Win + 1</span> لأول تطبيق مثبت، <span class="badge">Win + 2</span> للثاني … وهكذا</li>
+      <li><strong>ترتيب أيقونات Taskbar:</strong> سحب وإفلات (Drag and Drop)</li>
+    </ul>
+
+    <h3>🖥️ Virtual Desktops (سطح المكتب الافتراضي)</h3>
+    <ul>
+      <li><span class="badge">Win + Tab</span> → فتح Task View</li>
+      <li><span class="badge">Win + Ctrl + D</span> → إنشاء سطح مكتب جديد</li>
+      <li><span class="badge">Win + Ctrl + Left/Right</span> → التنقل بين المكاتب</li>
+      <li><strong>نقل نافذة:</strong> سحب النافذة إلى سطح المكتب المطلوب في Task View</li>
+      <li><strong>إغلاق سطح مكتب:</strong> Task View → X على سطح المكتب (تنتقل النوافذ للسطح الأول)</li>
+    </ul>
+
+    <h3>🪟 Snap Layouts (ترتيب النوافذ)</h3>
+    <ul>
+      <li>سحب النافذة إلى يسار/يمين الشاشة (نصف شاشة)</li>
+      <li>سحب إلى زوايا الشاشة (ربع شاشة)</li>
+      <li><span class="badge">Win + Left</span> / <span class="badge">Win + Right</span> (نصف شاشة)</li>
+      <li><span class="badge">Win + Up</span> / <span class="badge">Win + Down</span> (تكبير/تصغير)</li>
+      <li>Hover على زر Maximize (□) → اختيار تخطيط من الشبكة</li>
+    </ul>
+
+    <h3>⏻ إيقاف التشغيل (Shutdown / Sleep / Restart)</h3>
+    <table>
+      <tr><th>الخيار</th><th>الوصف</th></tr>
+      <tr><td>Sleep</td><td>حفظ العمل، استئناف سريع، توفير طاقة</td></tr>
+      <tr><td>Shut Down</td><td>إيقاف كامل، أفضل للبطارية</td></tr>
+      <tr><td>Restart</td><td>إعادة تشغيل، حل المشاكل</td></tr>
+    </table>
+    <ul>
+      <li><strong>Lock (قفل):</strong> <span class="badge">Win + L</span></li>
+      <li><strong>Sign Out / Switch User:</strong> Start → اسم المستخدم → اختيار الخيار</li>
+    </ul>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 3 من 3 ============================== -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- ================= الجزء 5: اختصارات + CMD (مركزين) ================= -->
+  <!-- ============================================================ -->
+  <div class="part">
+    <h2><span>٥</span> 🎯 اختصارات الواجهة الرسومية + أوامر CMD (مركزة)</h2>
+
+    <!-- ===== قسم اختصارات الواجهة الرسومية ===== -->
+    <h3>⌨️ اختصارات الواجهة الرسومية (GUI Shortcuts)</h3>
+    <div class="shortcuts-panel">
+      <div class="shortcut-card"><strong>Win</strong> → فتح Start</div>
+      <div class="shortcut-card"><strong>Win + E</strong> → File Explorer</div>
+      <div class="shortcut-card"><strong>Win + L</strong> → قفل الجهاز</div>
+      <div class="shortcut-card"><strong>Win + I</strong> → Settings</div>
+      <div class="shortcut-card"><strong>Win + D</strong> → سطح المكتب</div>
+      <div class="shortcut-card"><strong>Win + Tab</strong> → Task View</div>
+      <div class="shortcut-card"><strong>Win + Ctrl + D</strong> → سطح مكتب جديد</div>
+      <div class="shortcut-card"><strong>Win + Ctrl + ←/→</strong> → تنقل بين المكاتب</div>
+      <div class="shortcut-card"><strong>Win + 1-9</strong> → تشغيل تطبيقات Taskbar</div>
+      <div class="shortcut-card"><strong>Win + R</strong> → Run (تشغيل)</div>
+      <div class="shortcut-card"><strong>Win + W</strong> → Widgets</div>
+      <div class="shortcut-card"><strong>Alt + F4</strong> → إيقاف تشغيل</div>
+      <div class="shortcut-card"><strong>Alt + Tab</strong> → تنقل بين النوافذ</div>
+      <div class="shortcut-card"><strong>Alt + P</strong> → Preview Pane</div>
+      <div class="shortcut-card"><strong>F2</strong> → إعادة تسمية</div>
+      <div class="shortcut-card"><strong>F5</strong> → تحديث (Refresh)</div>
+      <div class="shortcut-card"><strong>Shift + Delete</strong> → حذف نهائي</div>
+      <div class="shortcut-card"><strong>Shift + F10</strong> → Context Menu</div>
+      <div class="shortcut-card"><strong>Ctrl + Shift + Esc</strong> → Task Manager</div>
+      <div class="shortcut-card"><strong>Ctrl + Shift + N</strong> → مجلد جديد</div>
+      <div class="shortcut-card"><strong>Ctrl + A</strong> → تحديد الكل</div>
+      <div class="shortcut-card"><strong>Ctrl + C</strong> → نسخ</div>
+      <div class="shortcut-card"><strong>Ctrl + X</strong> → قص (نقل)</div>
+      <div class="shortcut-card"><strong>Ctrl + V</strong> → لصق</div>
+      <div class="shortcut-card"><strong>Ctrl + Z</strong> → تراجع (Undo)</div>
+      <div class="shortcut-card"><strong>Ctrl + Y</strong> → إعادة (Redo)</div>
+      <div class="shortcut-card"><strong>Ctrl + Shift + 6</strong> → Details View</div>
+    </div>
+
+    <!-- ===== قسم أوامر CMD المركز ===== -->
+    <h3>🖥️ أوامر CMD (موجه الأوامر) – كل الأوامر في مكان واحد</h3>
+    <div class="note-box">
+      <strong>🔹 فتح CMD:</strong> <span class="badge">Win + R</span> → اكتب <code>cmd</code> → Enter &nbsp;|&nbsp; أو Start → اكتب "cmd"
+    </div>
+
+    <div class="cmd-shortcuts-panel">
+      <div class="cmd-card"><span class="cmd-key">dir</span> <span class="cmd-desc">→ عرض الملفات والمجلدات</span></div>
+      <div class="cmd-card"><span class="cmd-key">dir /p</span> <span class="cmd-desc">→ عرض صفحة بصفحة</span></div>
+      <div class="cmd-card"><span class="cmd-key">dir *.txt</span> <span class="cmd-desc">→ عرض ملفات .txt فقط</span></div>
+      <div class="cmd-card"><span class="cmd-key">cd Documents</span> <span class="cmd-desc">→ الانتقال لمجلد Documents</span></div>
+      <div class="cmd-card"><span class="cmd-key">cd ..</span> <span class="cmd-desc">→ العودة مجلد للأعلى</span></div>
+      <div class="cmd-card"><span class="cmd-key">cd \</span> <span class="cmd-desc">→ الذهاب إلى جذر القرص C:\</span></div>
+      <div class="cmd-card"><span class="cmd-key">mkdir NewFolder</span> <span class="cmd-desc">→ إنشاء مجلد</span></div>
+      <div class="cmd-card"><span class="cmd-key">md NewFolder</span> <span class="cmd-desc">→ (اختصار mkdir)</span></div>
+      <div class="cmd-card"><span class="cmd-key">copy file.txt D:\</span> <span class="cmd-desc">→ نسخ ملف</span></div>
+      <div class="cmd-card"><span class="cmd-key">copy *.jpg D:\Pics\</span> <span class="cmd-desc">→ نسخ كل صور JPG</span></div>
+      <div class="cmd-card"><span class="cmd-key">xcopy /E Source Dest</span> <span class="cmd-desc">→ نسخ مجلد كامل (/E للمجلدات الفرعية)</span></div>
+      <div class="cmd-card"><span class="cmd-key">move file.txt D:\</span> <span class="cmd-desc">→ نقل ملف (قص ولصق)</span></div>
+      <div class="cmd-card"><span class="cmd-key">move Folder D:\</span> <span class="cmd-desc">→ نقل مجلد كامل</span></div>
+      <div class="cmd-card"><span class="cmd-key">del file.txt</span> <span class="cmd-desc">→ حذف ملف (نهائي)</span></div>
+      <div class="cmd-card"><span class="cmd-key">del *.tmp</span> <span class="cmd-desc">→ حذف كل ملفات .tmp</span></div>
+      <div class="cmd-card"><span class="cmd-key">rmdir Folder</span> <span class="cmd-desc">→ حذف مجلد فارغ</span></div>
+      <div class="cmd-card"><span class="cmd-key">rmdir /S Folder</span> <span class="cmd-desc">→ حذف مجلد بكل محتوياته</span></div>
+      <div class="cmd-card"><span class="cmd-key">ren old.txt new.txt</span> <span class="cmd-desc">→ إعادة تسمية ملف</span></div>
+      <div class="cmd-card"><span class="cmd-key">ren Folder NewName</span> <span class="cmd-desc">→ إعادة تسمية مجلد</span></div>
+      <div class="cmd-card"><span class="cmd-key">cls</span> <span class="cmd-desc">→ مسح شاشة CMD</span></div>
+      <div class="cmd-card"><span class="cmd-key">exit</span> <span class="cmd-desc">→ إغلاق CMD</span></div>
+      <div class="cmd-card"><span class="cmd-key">help</span> <span class="cmd-desc">→ عرض قائمة الأوامر</span></div>
+      <div class="cmd-card"><span class="cmd-key">help dir</span> <span class="cmd-desc">→ شرح مفصل لأمر dir</span></div>
+      <div class="cmd-card"><span class="cmd-key">tree</span> <span class="cmd-desc">→ عرض هيكل المجلدات شجرياً</span></div>
+    </div>
+
+    <div class="note-box" style="background: #ddf0e0; border-right-color: #1f8a3c;">
+      <strong>💡 ملخص أوامر CMD الأساسية:</strong><br>
+      <code>dir</code> · <code>cd</code> · <code>mkdir</code> · <code>copy</code> · <code>xcopy</code> · <code>move</code> · <code>del</code> · <code>rmdir</code> · <code>ren</code> · <code>cls</code> · <code>exit</code> · <code>help</code> · <code>tree</code>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ================= الجزء 6: أسئلة متوقعة + سيناريوهات ================= -->
+  <!-- ============================================================ -->
+  <div class="part">
+    <h2><span>٦</span> أسئلة متوقعة · سيناريوهات · نصائح</h2>
+
+    <h3>🧪 سيناريوهات (حسب الشيت)</h3>
+    <div class="question-box"><p>🔹 تغادر للغداء 30 دقيقة وتريد إبقاء العمل مفتوحاً؟</p><p><strong>→ Sleep</strong></p></div>
+    <div class="question-box"><p>🔹 انتهيت من العمل للنهار؟</p><p><strong>→ Shut Down</strong></p></div>
+    <div class="question-box"><p>🔹 الكمبيوتر بطيء وثبت تحديثات جديدة؟</p><p><strong>→ Restart</strong></p></div>
+    <div class="question-box"><p>🔹 زميل يحتاج تسجيل الدخول بحسابه على نفس الجهاز؟</p><p><strong>→ Sign Out أو Switch User</strong></p></div>
+    <div class="question-box"><p>🔹 تغادر دقيقتين ولا تريد أحداً أن يرى شاشتك؟</p><p><strong>→ Lock (Win + L)</strong></p></div>
+    <div class="question-box"><p>🔹 برنامج تعطل وWindows يتصرف بغرابة؟</p><p><strong>→ Restart</strong></p></div>
+    <div class="question-box"><p>🔹 جهاز محمول بطارية 10% ولا يوجد مصدر كهرباء؟</p><p><strong>→ Shut Down</strong></p></div>
+
+    <h3>📌 أسئلة نظرية شائعة</h3>
+    <ul>
+      <li><strong>Absolute Path و Relative Path؟</strong><br>
+        Absolute: من جذر القرص (مثل <code>C:\Users\John\file.txt</code>)<br>
+        Relative: من الموقع الحالي (مثل <code>Project\file.txt</code>)</li>
+      <li><strong>Jump Lists؟</strong> قائمة بالزر الأيمن على أيقونة Taskbar تعرض الملفات/المجلدات التي زارها المستخدم مؤخراً.</li>
+      <li><strong>Widgets؟</strong> لوحة تعرض أخبار، طقس، رياضة، أسهم (تفتح من أيقونة Widgets في Taskbar).</li>
+      <li><strong>الفرق بين Copy و Cut؟</strong> Copy يترك الأصل وينشئ نسخة، Cut ينقل الملف (يحذف من الأصل).</li>
+      <li><strong>ما هو Task View؟</strong> أداة لعرض جميع النوافذ المفتوحة وإدارة Virtual Desktops.</li>
+      <li><strong>ما هو System Tray؟</strong> الجزء الأيمن من Taskbar (الوقت، الصوت، الشبكة، الإشعارات).</li>
+    </ul>
+
+    <h3>✅ نصائح للامتحان العملي</h3>
+    <ul>
+      <li>تدرب على إنشاء مجلدات وملفات بجميع الطرق (Toolbar، Right-click، Ctrl+Shift+N)</li>
+      <li>جرب النسخ والنقل بالسحب (Drag &amp; Drop) وباستخدام Ctrl+C/X/V</li>
+      <li>استخدم <code>*.jpg</code> و <code>*.pdf</code> في البحث</li>
+      <li>غيّر العرض إلى Details View (<span class="badge">Ctrl+Shift+6</span>) وأضف أعمدة</li>
+      <li>افتح Task Manager (<span class="badge">Ctrl+Shift+Esc</span>) وأنهِ برنامجاً وهمياً</li>
+      <li>أنشئ Virtual Desktop (<span class="badge">Win+Ctrl+D</span>) وانقل نافذة بين المكاتب</li>
+      <li>افتح CMD وجرب <code>dir</code>، <code>mkdir</code>، <code>copy</code>، <code>move</code>، <code>del</code></li>
+    </ul>
+
+    <div class="note-box" style="background: #ddf0e0; border-right-color: #1f8a3c;">
+      <strong>🎯 تذكير ذهبي للامتحان:</strong><br>
+      <span class="badge">Ctrl+Shift+Esc</span> = Task Manager · <span class="badge">Win+E</span> = File Explorer · <span class="badge">Shift+Delete</span> = حذف نهائي · <span class="badge">F2</span> = إعادة تسمية · <span class="badge">Win+L</span> = قفل · <span class="badge">Win+R</span> = تشغيل (اكتب <code>cmd</code>)<br>
+      أوامر CMD: <span class="badge">dir</span> · <span class="badge">cd</span> · <span class="badge">mkdir</span> · <span class="badge">copy</span> · <span class="badge">move</span> · <span class="badge">del</span> · <span class="badge">ren</span> · <span class="badge">cls</span>
+    </div>
+
+    <hr>
+    <div class="footer-note">
+      💪 بالتوفيق في الامتحان – أنت جاهز!
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
